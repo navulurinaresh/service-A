@@ -1,0 +1,38 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: service-A
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    circuitbreakers:
+      enabled: true
+resilience4j:
+  circuitbreaker:
+    circuitBreakerAspectOrder: 2
+    instances:
+      demo:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s # 10 seconds
+  retry:
+    instances:
+      demo:
+        maxAttempts: 3
+        waitDuration: 1000ms # 1 second
+  ratelimiter:
+    instances:
+      demo:
+        limitRefreshPeriod: 10s
+        limitForPeriod: 5
+        timeoutDuration: 1s
