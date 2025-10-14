@@ -14,7 +14,7 @@ public class TestController {
 
     @GetMapping("/circuit/test")
     public Mono<String> test() {
-        return testService.getEmployees();
+        return testService.getEmployes();
     }
     @GetMapping("/retry/test")
     public String testRetry() {
