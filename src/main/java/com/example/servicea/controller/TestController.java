@@ -17,8 +17,8 @@ public class TestController {
         return testService.getEmployees();
     }
     @GetMapping("/retry/test")
-    public String testRetry() {
-        return testService.getEmployeesRtry();
+    public Mono<String> testRetry() {
+        return Mono.fromCallable(testService::getEmployeesRtry);
     }
 
 }
